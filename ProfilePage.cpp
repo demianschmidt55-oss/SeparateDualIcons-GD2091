@@ -69,7 +69,7 @@ class $modify(MyProfilePage, ProfilePage) {
             cube->m_hasGlowOutline = GM->getPlayerGlow();
             cube->updateColors();
 
-            //BUI added
+            // BUI added
             if (jetpack) {
                 ship->updatePlayerFrame(GM->getPlayerShip(), IconType::Ship);
                 jetpack->updatePlayerFrame(GM->getPlayerJetpack(), IconType::Jetpack);
@@ -142,7 +142,7 @@ class $modify(MyProfilePage, ProfilePage) {
             cube->m_hasGlowOutline = SDI_GET_VALUE(bool, "glow", false);
             cube->updateColors();
 
-            //BUI added
+            // BUI added
             if (jetpack) {
                 ship->updatePlayerFrame(SDI_GET_VALUE(int64_t, "ship", 1), IconType::Ship);
                 jetpack->updatePlayerFrame(SDI_GET_VALUE(int64_t, "jetpack", 1), IconType::Jetpack);
@@ -161,7 +161,6 @@ class $modify(MyProfilePage, ProfilePage) {
             ship->enableCustomGlowColor(GM->colorForIdx(glowidx));
             ship->m_hasGlowOutline = SDI_GET_VALUE(bool, "glow", false);
             ship->updateColors();
-            //
 
             ball->updatePlayerFrame(SDI_GET_VALUE(int64_t, "roll", 1), IconType::Ball);
             ball->setColor(GM->colorForIdx(SDI_GET_VALUE(int64_t, "color1", 0)));
@@ -218,7 +217,7 @@ class $modify(MyProfilePage, ProfilePage) {
     //     log::info("ProfilePage::setupCommentsBrowser");
     // }
 
-    void loadPageFromUserInfo(GJUserScore* p0){
+    void loadPageFromUserInfo(GJUserScore* p0) {
         ProfilePage::loadPageFromUserInfo(p0);
 
         SDI_SET_VALUE(bool, "2pselected", false);
@@ -307,8 +306,8 @@ class $modify(MyProfilePage, ProfilePage) {
             m_fields->hasLoaded = true;
 
             if (auto menu = m_mainLayer->getChildByID("left-menu")) {
-                menu->setContentHeight(menu->getContentHeight()*2);
-                menu->setPositionY(menu->getPositionY() - menu->getContentHeight()/4);
+                menu->setContentHeight(menu->getContentHeight() * 2);
+                menu->setPositionY(menu->getPositionY() - menu->getContentHeight() / 4);
 
                 auto label = CCLabelBMFont::create("2P", "bigFont.fnt");
                 auto sprite2POff = CircleButtonSprite::create(label, CircleBaseColor::Green, CircleBaseSize::Medium);
